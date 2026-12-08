@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+  port: 8082
+
+spring:
+  application:
+    name: etudiant-service
+  datasource:
+    url: 'jdbc:mysql://127.0.0.1:3306/etudiant_db?sslMode=DISABLED&allowPublicKeyRetrieval=true'
+    username: etudiant_api
+    password: ${ETUDIANT_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: etudiant-filiere-projection
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+auth:
+  issuer: http://localhost:9000
+  jwks-uri: http://127.0.0.1:9000/.well-known/jwks.json

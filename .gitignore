@@ -1,0 +1,6 @@
+**/target/
+/auth-service/keys/
+**/.idea/
+*.iml
+.env
+.env.local
